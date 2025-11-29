@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>湖口靈糧堂屬靈恩賜調查</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* 容器樣式 */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* 卡片通用樣式 */
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            padding: 40px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* 標題樣式 */
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            color: var(--accent-color);
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        p.subtitle {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+        }
+
+        /* 輸入框與按鈕 */
+        input[type="text"] {
+            width: 80%;
+            padding: 15px;
+            font-size: 18px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--accent-color);
+        }
+
+        .btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        /* 問題列表樣式 */
+        .question-item {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            text-align: left;
+            border-left: 5px solid var(--accent-color);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .question-text {
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .options {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-weight: normal;
+            font-size: 0.9em;
+        }
+
+        .option-label input {
+            margin-right: 5px;
+            width: 20px;
+            height: 20px;
+        }
+
+        /* 結果頁面樣式 */
+        .result-item {
+            text-align: left;
+            border: 1px solid #eee;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            background-color: #fff;
+        }
+
+        .gift-title {
+            font-size: 1.3em;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        .gift-score {
+            float: right;
+            font-weight: bold;
+            color: #e74c3c;
+        }
+
+        .gift-desc {
+            margin-top: 10px;
+            font-size: 0.95em;
+            color: #555;
+        }
+
+        .gift-verse {
+            margin-top: 5px;
+            font-size: 0.9em;
+            color: #888;
+            font-style: italic;
+        }
+
+        /* 隱藏與顯示控制 */
+        .hidden {
+            display: none;
+        }
+
+        /* 進度條 */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 5px;
+            background-color: var(--accent-color);
+            width: 0%;
+            transition: width 0.3s;
+            z-index: 1000;
+        }
+
+        /* 頁尾 */
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #aaa;
+            font-size: 0.8em;
+            padding-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="progress-bar" id="progressBar"></div>
+
+    <div class="container">
+        
+        <div id="welcome-screen" class="card">
+            <h1>湖口靈糧堂屬靈恩賜調查</h1>
+            <p class="subtitle">發掘神賜給您的獨特禮物，投入合適的事奉。</p>
+            
+            <div style="text-align: left; background: #f9f9f9; padding: 20px; border-radius: 10px; margin: 20px 0; font-size: 0.95em;">
+                <strong>填寫說明：</strong><br>
+                共 110 題，請依照您真實的感受填寫分數：<br>
+                4 = 十分同意<br>
+                3 = 頗感同意<br>
+                2 = 沒有意見<br>
+                1 = 頗不同意<br>
+                0 = 極不同意
+            </div>
+
+            <div>
+                <label for="username" style="display:block; text-align:left; font-weight:bold; margin-bottom:5px; margin-left: 10%;">您的姓名：</label>
+                <input type="text" id="username" placeholder="請輸入您的真實姓名">
+            </div>
+            
+            <button class="btn" onclick="startSurvey()">開始測驗</button>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div id="questions-container"></div>
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn" onclick="submitSurvey()">查看結果</button>
+            </div>
+        </div>
+
+        <div id="result-screen" class="card hidden">
+            <h1>測驗結果分析</h1>
+            <p id="result-greeting" class="subtitle"></p>
+            
+            <div style="background-color: #e8f4fc; padding: 15px; border-radius: 10px; margin-bottom: 20px;">
+                <strong>您的主要屬靈恩賜：</strong>
+                <p>以下是您得分最高的項目，這可能代表神在這些領域特別裝備了您。</p>
+            </div>
+
+            <div id="top-gifts-container"></div>
+
+            <button class="btn" onclick="window.print()">列印 / 儲存結果</button>
+            <button class="btn" style="background-color: #95a5a6;" onclick="location.reload()">重新測驗</button>
+        </div>
+
+        <footer>
+            &copy; 湖口靈糧堂 | 基於《恩賜調查表》製作
+        </footer>
+
+    </div>
+
+<script>
+    // 問題資料庫 (來自 OCR 識別內容)
+    const questions = [
+        "人們看來很接受跟隨我的領導。",
+        "我很喜歡向人宣講神的話語。",
+        "我很喜歡向未信主的人分享福音。",
+        "我樂意承擔領導別人屬靈生命成長的責任。",
+        "我很高興能令人明白神的話語要義。",
+        "獨自一人或在別人面前我也喜歡唱歌讚美主。",
+        "我喜歡鼓勵別人在靈命上追求長進。",
+        "別人靈命上有疑難時樂意尋求我的意見。",
+        "我求學時成績很理想。",
+        "為教會做瑣碎事我也很高興。",
+        "我不斷尋找在別人的工作中伸出援手的機會。",
+        "能引領一群體達成共同目標我感到興奮。",
+        "我喜歡妥善安排各人的工作使整體事奉更有果效。",
+        "我能為神的工作奉獻大量金錢感到興奮。",
+        "我對別人遇上的困難有很深感受與同情。",
+        "我很容易察覺別人是否誠實。",
+        "我對神的信心促使我敢嘗試看來不可能的事。",
+        "我很樂意招呼別人到我家裡。",
+        "維修保養日常用品對我來說很容易。",
+        "我看來比別人更先察覺到禱告的需要。",
+        "我很樂意為患病者的康復禱告。",
+        "我很容易適應別的文化。",
+        "在一群體中我感到有權威或威信。",
+        "我喜歡用神的話語安慰他人。",
+        "我能感受到聖靈在什麼時刻準備使某人歸主。",
+        "我很高興能作一群體的屬靈領袖。",
+        "能在教會中教導聖經班是最開心的事。",
+        "我很喜歡神賜予我演奏樂器的恩賜。",
+        "我很樂意鼓勵感到沮喪的人。",
+        "我喜歡為人生中的難題思想解決方法和出路。",
+        "我很容易明白一些較難的真理。",
+        "為了神的榮耀我樂意做較平淡刻板的工作。",
+        "教會中若發生緊急事故我十分樂意幫忙。",
+        "當執行重要工作時別人都願意跟隨我的領導。",
+        "我喜歡作重要的決定。",
+        "我樂意為神慷慨奉獻自己的金錢。",
+        "我喜歡探訪老人院。",
+        "我很快便能洞悉事情的對與錯。",
+        "當事情看似不可能時，我卻願意嘗試。",
+        "當有人突然到訪我也不感為難。",
+        "我喜歡創作各式各樣手工藝。",
+        "禱告是我最喜愛的屬靈操練之一。",
+        "我曾為一情感受挫者禱告並看到他振作起來。",
+        "對於搬到新的社群或地區，並融入當地鄰舍中，我並不感為難。",
+        "我不害怕帶領眾人走向神為我們預備的路。",
+        "我喜歡分享神的話在現今世代的應用。",
+        "我很感到向人傳福音的負擔。",
+        "我樂意幫忙解決別人靈命上的困難。",
+        "別人看來清楚明白我所教導的。",
+        "我喜歡參與教會或學校等的音樂節目製作。",
+        "我樂意鼓勵不再參予教會者重新投入教會生活。",
+        "別人一般都樂意依從我的意見。",
+        "我能明白神話語中較難的部份。",
+        "我樂意為教會作微小瑣碎的工作。",
+        "我願意幫助完成他人的工作好讓他們可投身更重要的職事。",
+        "若別人能分擔一些工作而非我獨自完成則效果更理想。",
+        "我樂意為達成共同目標而負責。",
+        "我珍惜能在財務上提供援手的機會。",
+        "能安慰在患難中的人我感到喜樂。",
+        "我很能分辨真理與錯謬。",
+        "在別人都感絕望之時我仍相信神的帶領。",
+        "別人多喜歡到我家來。",
+        "我喜歡運用雙手創作。",
+        "神常常很明確地答允我的禱告。",
+        "我曾為一身患疾病的人祈禱，求神醫治，並看見他康復。",
+        "我容易與來自不同地區或文化的信徒交通聯繫。",
+        "我珍惜向別人述說神話語的機會。",
+        "能解釋聖經對現今世代的告誡對我來說是很重要的。",
+        "我很喜歡向未信者傳揚耶穌對我的意義。",
+        "別人樂意向我傾訴，因知道我真誠關心他們。",
+        "我喜歡幫助或訓練其他信徒使之更多結果子。",
+        "我確信我的音樂天賦能使別人得幫助。",
+        "別人有困難多向我尋求意見和安慰。",
+        "我常能找出最佳解決困難的方法。",
+        "我很了解聖經的真理要義。",
+        "若能親手完成工作而不必找他人代勞，我會得到較大滿足感。",
+        "我樂意為別人分擔重擔和困難。",
+        "能使別人更投入教會我感到興奮。",
+        "我喜歡為教會策劃有效率的事工。",
+        "我樂意知道為神我可奉獻多少金錢。",
+        "我喜歡服侍在醫院臥病在床的人。",
+        "我很能分辨一些神學論點的真偽。",
+        "別人覺得我相信凡事都有可能。",
+        "當有宣教士來訪時我樂意招呼他到我家。",
+        "當別人還未發覺時，我卻能運用神所創造身邊的物件造出美化生活環境的東西。",
+        "我委身於代禱這職事，因為我相信信徒生命的動力和果效在乎神應允禱告。",
+        "我喜歡參加特別為病人禱告的職事。",
+        "在新社區成立新教會這念頭我很感興趣。",
+        "我喜歡訓練會眾事奉。",
+        "縱或會使某些人不悅，我仍須正確地教導聖經真理。",
+        "我很關心在這社群中未信主的人。",
+        "我享受與別人有個別緊密的關係。",
+        "我很容易便搜集足夠資料教授聖經班。",
+        "不論自己或帶領別人一同唱詩敬拜我都感興奮。",
+        "相對於接觸未信主的人，我情願接觸在教會中但已冷淡的會眾。",
+        "我對自己解決問題的能力很有信心。",
+        "閱讀聖經中較難的書卷很富挑戰性。",
+        "我做事不喜歡引起別人注意。",
+        "若有家庭遇上極大困難我十分願意幫忙。",
+        "若有人願意跟隨我完成一工作我感到滿足。",
+        "相對要向不同組員解釋說服達成某一共識，我寧願早些獨自為他們作出此決定。",
+        "我願意慷慨解囊因我相信神會供應我所需。",
+        "我很喜歡探望因不同原因被困在家的人。",
+        "我常會探究別人說話的背後動機。",
+        "我喜歡令沮喪的人看見事情正面積極的一面。",
+        "別人看來很喜歡到我家坐。",
+        "我喜歡繪畫，設計和油彩等工藝製作。",
+        "縱然很多事務要辦我仍先會祈禱。",
+        "我相信我的禱告直接令患病者得康復。",
+        "相對其他需要，我對各方各民的靈魂得救最感負擔。"
+    ];
+
+    // 恩賜定義資料庫 (根據檔案頁面 6)
+    const gifts = [
+        {
+            id: 1, name: "使徒 / 門徒 (Apostle)", 
+            desc: "聖靈透過信徒特出的領導，宣告神的真理和福音來建立新教會，並幫助教會成長。", 
+            verse: "徒12:1-5, 14:21-23"
+        },
+        {
+            id: 2, name: "先知 (Prophet)", 
+            desc: "能將從神而來的信息，不論是預言性或闡釋性的，傳與信徒，為要勸勉、造就或安慰信徒；也可使未信者歸向神。", 
+            verse: "徒15:32, 林前14:1-5"
+        },
+        {
+            id: 3, name: "傳福音 (Evangelism)", 
+            desc: "聖靈賜下特別能力予信徒在公開場合，或在私下，能藉不同方法，引領別人歸主。", 
+            verse: "徒8:26-39, 徒16:25-33"
+        },
+        {
+            id: 4, name: "牧養 (Shepherding)", 
+            desc: "聖靈賜下特別能力予信徒，在其激勵與領導下使其他人邁向同一目標，並願意以身作則成別人跟隨的榜樣。", 
+            verse: "徒20:28-29, 彼前5:2-3"
+        },
+        {
+            id: 5, name: "教導 (Teaching)", 
+            desc: "具此恩賜者有特出能力作教導、解釋、闡明聖經真理，使人明白並遵行神的教訓。", 
+            verse: "徒19:9-10, 西1:28"
+        },
+        {
+            id: 6, name: "音樂 (Music)", 
+            desc: "聖靈賜下能力，使人可透過不同形式的音樂或樂器，帶領群眾進入敬拜當中。", 
+            verse: "可12:36, 林前14:26"
+        },
+        {
+            id: 7, name: "激勵 / 勸慰 (Exhortation)", 
+            desc: "具此恩賜的人，能鼓勵別人實踐聖經真理，或用聖經真理來安慰堅定別人的信心。", 
+            verse: "徒11:23, 林後1:3-4"
+        },
+        {
+            id: 8, name: "智慧 (Wisdom)", 
+            desc: "聖靈賜下能力，使人能體察在某一特定情況中神的心意，並能清楚傳遞表達出來，解決當時問題。", 
+            verse: "徒15:19-21, 雅3:13-17"
+        },
+        {
+            id: 9, name: "知識 (Knowledge)", 
+            desc: "聖靈賜下特別能力和啟示，使人能在某一特定情況中，深入研究聖經話語，找出適用的真理和原則。", 
+            verse: "徒21:10-11, 弗3:14-19"
+        },
+        {
+            id: 10, name: "服侍 (Serving)", 
+            desc: "聖靈賜下能力，使人樂意幫助分擔別人的工作，使之能有更多時間作更有效的服事。", 
+            verse: "加6:1-2"
+        },
+        {
+            id: 11, name: "幫助 (Helps)", 
+            desc: "具這恩賜者不懷任何私心，只樂意藉實際行動服事幫助有需要的人。", 
+            verse: "林前12:28, 帖前5:14"
+        },
+        {
+            id: 12, name: "領導 (Leadership)", 
+            desc: "此等人具恩賜領導，鼓勵，指引信徒一同合作，有效完成神的工作。", 
+            verse: "來13:7, 羅12:8"
+        },
+        {
+            id: 13, name: "行政 (Administration)", 
+            desc: "能處理安排教會各大小事情，妥善分配工作，使教會正常運作。", 
+            verse: "林前12:28, 徒6"
+        },
+        {
+            id: 14, name: "奉獻 / 施捨 (Giving)", 
+            desc: "此等人具恩賜甘心樂意，慷慨地把自己所有的拿出來供給別人的需要，並存信心仰望神的適時供應。", 
+            verse: "徒4:34-37, 羅12:8"
+        },
+        {
+            id: 15, name: "憐憫 (Mercy)", 
+            desc: "具此恩賜者能特別感到別人的困苦，並能甘心樂意藉一些具體行動幫助鼓勵他們。", 
+            verse: "羅12:8, 徒9:36"
+        },
+        {
+            id: 16, name: "辨別 (Discernment)", 
+            desc: "此恩賜具有分辨真假道理的特殊能力，能根據聖經和其引伸出來的原則，來判斷是非真偽。", 
+            verse: "林前14:29, 約一4:1-3"
+        },
+        {
+            id: 17, name: "信心 (Faith)", 
+            desc: "聖靈賜下能力，使能認定神在某個特殊環境中的心意和計劃，並且確信祂能成就。", 
+            verse: "羅4:19-20, 徒18:10-11"
+        },
+        {
+            id: 18, name: "接待 (Hospitality)", 
+            desc: "此恩賜讓人樂意接待別人到自己家中，並熱情款待。", 
+            verse: "彼前4:9, 創18:1-15"
+        },
+        {
+            id: 19, name: "手藝 (Craftsmanship)", 
+            desc: "此恩賜讓人能利用雙手，並透過藝術，創作，工藝等美化神的家。", 
+            verse: "出28:3-4"
+        },
+        {
+            id: 20, name: "代求 (Intercession)", 
+            desc: "恩賜賜下能力，使人能為神家的事，恆久堅定的禱告，搖動神的手作工。", 
+            verse: "帖前3:10-13, 提前2:1-2"
+        },
+        {
+            id: 21, name: "醫治 (Healing)", 
+            desc: "聖靈賜下超然能力，使人可藉按手，祈禱，或吩咐醫治人身體的疾病。", 
+            verse: "徒14:8-10, 雅5:14-16"
+        },
+        {
+            id: 22, name: "宣教 (Missionary)", 
+            desc: "聖靈賜下特別能力，使能在不同的文化或種族之中，將福音傳播，並能透過其他屬靈恩賜在當地建立教會。", 
+            verse: "林前9:19-23"
+        }
+    ];
+
+    const totalQuestions = 110;
+    let userScores = new Array(totalQuestions).fill(-1);
+
+    // 開始問卷
+    function startSurvey() {
+        const name = document.getElementById('username').value;
+        if (!name.trim()) {
+            alert("請先輸入您的姓名！");
+            return;
+        }
+        
+        document.getElementById('welcome-screen').classList.add('hidden');
+        document.getElementById('quiz-screen').classList.remove('hidden');
+        renderQuestions();
+    }
+
+    // 渲染問題
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        let html = '';
+
+        questions.forEach((q, index) => {
+            const qNum = index + 1;
+            html += `
+                <div class="question-item" id="q${qNum}">
+                    <div class="question-text">${qNum}. ${q}</div>
+                    <div class="options">
+                        <label class="option-label"><input type="radio" name="q${index}" value="4" onclick="recordScore(${index}, 4)"> 4 十分同意</label>
+                        <label class="option-label"><input type="radio" name="q${index}" value="3" onclick="recordScore(${index}, 3)"> 3 頗感同意</label>
+                        <label class="option-label"><input type="radio" name="q${index}" value="2" onclick="recordScore(${index}, 2)"> 2 沒有意見</label>
+                        <label class="option-label"><input type="radio" name="q${index}" value="1" onclick="recordScore(${index}, 1)"> 1 頗不同意</label>
+                        <label class="option-label"><input type="radio" name="q${index}" value="0" onclick="recordScore(${index}, 0)"> 0 極不同意</label>
+                    </div>
+                </div>
+            `;
+        });
+        container.innerHTML = html;
+    }
+
+    // 記錄分數並更新進度條
+    function recordScore(index, score) {
+        userScores[index] = score;
+        
+        // 更新進度條
+        const answeredCount = userScores.filter(s => s !== -1).length;
+        const percent = (answeredCount / totalQuestions) * 100;
+        document.getElementById('progressBar').style.width = percent + "%";
+    }
+
+    // 提交並計算
+    function submitSurvey() {
+        // 檢查是否全部填寫
+        const unfinished = userScores.findIndex(s => s === -1);
+        if (unfinished !== -1) {
+            alert(`您還有題目尚未作答 (第 ${unfinished + 1} 題)，請完成後再提交。`);
+            document.getElementById(`q${unfinished + 1}`).scrollIntoView({behavior: "smooth", block: "center"});
+            return;
+        }
+
+        calculateResults();
+    }
+
+    // 計算邏輯
+    function calculateResults() {
+        // 初始化 22 個恩賜的分數
+        let giftScores = new Array(22).fill(0);
+
+        // 邏輯：題目 1 是恩賜 1，題目 2 是恩賜 2... 題目 23 是恩賜 1...
+        // 公式：(QuestionIndex % 22) 對應到 GiftIndex (0-21)
+        
+        userScores.forEach((score, qIndex) => {
+            // qIndex 是 0-109
+            // Gift Index = qIndex % 22
+            const giftIndex = qIndex % 22;
+            giftScores[giftIndex] += score;
+        });
+
+        // 綁定分數到恩賜物件
+        let results = gifts.map((gift, index) => {
+            return { ...gift, score: giftScores[index] };
+        });
+
+        // 排序 (分數高到低)
+        results.sort((a, b) => b.score - a.score);
+
+        // 顯示結果
+        showResults(results);
+    }
+
+    function showResults(results) {
+        document.getElementById('quiz-screen').classList.add('hidden');
+        document.getElementById('result-screen').classList.remove('hidden');
+        
+        const name = document.getElementById('username').value;
+        document.getElementById('result-greeting').innerText = `平安，${name}。這是您的恩賜分析結果：`;
+
+        const container = document.getElementById('top-gifts-container');
+        let html = '';
+
+        // 取前 5 名顯示
+        for(let i = 0; i < 5; i++) {
+            const item = results[i];
+            html += `
+                <div class="result-item">
+                    <div style="overflow:hidden;">
+                        <span class="gift-title">${i+1}. ${item.name}</span>
+                        <span class="gift-score">${item.score} 分</span>
+                    </div>
+                    <div class="gift-desc">${item.desc}</div>
+                    <div class="gift-verse">參考經文：${item.verse}</div>
+                </div>
+            `;
+        }
+        
+        // --- 新增：插入上傳按鈕的區域 ---
+        // 注意：onclick 這裡會將 results 物件轉為 JSON 字串傳給 uploadToGoogle 函式
+        html += `
+            <div style="text-align:center; margin: 20px 0;">
+                <button id="btn-upload" class="btn" style="background-color: #27ae60;" onclick='uploadToGoogle(${JSON.stringify(results)})'>
+                    ☁️ 上傳結果到教會雲端
+                </button>
+            </div>
+        `;
+        // ------------------------------
+
+        container.innerHTML = html;
+        window.scrollTo(0, 0);
+    }
+
+    // =========================================================================
+    // ↓↓↓ 新增的 Google 上傳功能區塊 ↓↓↓
+    // =========================================================================
+    
+    // *** 請務必將此網址替換成您自己的 Google Apps Script Web App 網址 ***
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzK7YQbLn29CjJy7Qh0W05-p0KZsP0aXt6oQ6qBem48pS8mw20kl4d7bY7hcAYSFMWx/exec";
+
+    function uploadToGoogle(sortedResults) {
+        const name = document.getElementById('username').value;
+        const submitBtn = document.getElementById('btn-upload');
+
+        // 檢查姓名是否已填
+        if (!name.trim()) {
+            alert("請先輸入您的姓名再上傳。");
+            submitBtn.disabled = false;
+            submitBtn.innerText = "☁️ 上傳結果到教會雲端";
+            return;
+        }
+
+        // 防止重複點擊
+        submitBtn.disabled = true;
+        submitBtn.innerText = "資料上傳中...";
+
+        // 整理要上傳的資料 (取前5名)
+        const top5 = sortedResults.slice(0, 5).map(item => {
+            return { name: item.name, score: item.score };
+        });
+
+        // 準備傳送的物件
+        const dataToSend = {
+            name: name,
+            topGifts: top5
+        };
+
+        // 使用 fetch API 傳送
+        // mode: 'no-cors' 模式適用於跨域 POST 請求，但無法讀取 Apps Script 的回傳內容
+        fetch(GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors", 
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(dataToSend)
+        }).then(() => {
+            // 由於使用 no-cors，這裡的 .then() 只代表請求發送成功，不保證 Apps Script 執行成功
+            alert("✅ 結果已嘗試傳送至教會雲端！請查看 Google 試算表確認。");
+            submitBtn.innerText = "上傳成功 (請勿重複點擊)";
+        }).catch(err => {
+            console.error("上傳發生錯誤：", err);
+            alert("❌ 上傳失敗，請檢查網路連線或 Apps Script 部署狀態。");
+            submitBtn.disabled = false;
+            submitBtn.innerText = "☁️ 上傳結果到教會雲端 (失敗請重試)";
+        });
+    }
+
+    // =========================================================================
+    // ↑↑↑ 新增的 Google 上傳功能區塊 ↑↑↑
+    // =========================================================================
+</script>
+
+</body>
+</html>
